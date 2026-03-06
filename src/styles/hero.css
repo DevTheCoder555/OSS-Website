@@ -1,0 +1,284 @@
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+
+.hero {
+  height: 100vh;
+  width: 100%;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Scrolling Code Background ──────────────────────────── */
+.hero__code-bg {
+  position: absolute;
+  top: 0;
+  left: 30%;
+  width: 70%;
+  height: 200%;
+  opacity: 0.08;
+  color: var(--accent-green);
+  z-index: 1;
+  animation: scrollCode 30s linear infinite;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 15%, rgba(0,0,0,0.8) 50%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 15%, rgba(0,0,0,0.8) 50%);
+}
+
+.hero__code-bg pre {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.2vw, 14px);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@keyframes scrollCode {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+/* ── Left gradient fade ─────────────────────────────────── */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(to right, var(--bg-primary) 60%, transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Hero Content ───────────────────────────────────────── */
+.hero__content {
+  position: relative;
+  z-index: 5;
+  padding: 0 clamp(24px, 8vw, 120px);
+  padding-top: var(--navbar-height);
+  max-width: 700px;
+  width: 100%;
+}
+
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-green);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding: 6px 14px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 4px;
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.hero__tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+.hero__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  min-height: 1.2em;
+}
+
+.hero__heading .cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  background: var(--accent-green);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+  box-shadow: 0 0 8px var(--accent-green-glow);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.hero__subheading {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.4vw, 16px);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.hero__cta {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: 6px;
+  transition: all var(--transition-mid);
+  cursor: pointer;
+  border: none;
+}
+
+.hero__btn--primary {
+  background: var(--accent-green);
+  color: #000;
+  font-weight: 700;
+}
+
+.hero__btn--primary:hover {
+  background: #1aab52;
+  box-shadow: 0 0 24px var(--accent-green-glow);
+  transform: translateY(-2px);
+}
+
+.hero__btn--secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-mid);
+}
+
+.hero__btn--secondary:hover {
+  color: var(--text-primary);
+  border-color: var(--border-bright);
+  transform: translateY(-2px);
+}
+
+/* ── Emoji / Floating Element ───────────────────────────── */
+.hero__emoji {
+  position: absolute;
+  right: clamp(20px, 5vw, 80px);
+  bottom: clamp(60px, 8vh, 120px);
+  z-index: 5;
+}
+
+.hero__emoji img {
+  width: clamp(40px, 5vw, 64px);
+  height: auto;
+  filter: drop-shadow(0 0 16px rgba(34, 197, 94, 0.3));
+  animation: floatEmoji 4s ease-in-out infinite;
+}
+
+@keyframes floatEmoji {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-12px) rotate(2deg); }
+}
+
+/* ── Corner decorations ─────────────────────────────────── */
+.hero__corner-tl {
+  position: absolute;
+  top: calc(var(--navbar-height) + 20px);
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  border-top: 1px solid var(--accent-green);
+  border-left: 1px solid var(--accent-green);
+  opacity: 0.3;
+  z-index: 3;
+}
+
+.hero__corner-br {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-bottom: 1px solid var(--accent-green);
+  border-right: 1px solid var(--accent-green);
+  opacity: 0.3;
+  z-index: 3;
+}
+
+/* ── Stats row ──────────────────────────────────────────── */
+.hero__stats {
+  margin-top: 48px;
+  display: flex;
+  gap: clamp(20px, 4vw, 40px);
+  flex-wrap: wrap;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero__stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--accent-green);
+  letter-spacing: -0.03em;
+}
+
+.hero__stat-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero__code-bg {
+    left: 0;
+    width: 100%;
+    opacity: 0.04;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero__content {
+    padding: calc(var(--navbar-height) + 32px) 24px 40px;
+  }
+
+  .hero__emoji {
+    bottom: 30px;
+    right: 24px;
+  }
+
+  .hero__stats {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__heading {
+    font-size: 2rem;
+  }
+}

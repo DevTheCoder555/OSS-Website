@@ -1,0 +1,141 @@
+/* ============================================================
+   GLOBAL STYLES — OSS Website
+   ============================================================ */
+
+:root {
+  /* Colors */
+  --bg-primary:     #0a0a0a;
+  --bg-secondary:   #111111;
+  --bg-card:        #141414;
+  --bg-card-hover:  #1a1a1a;
+
+  --accent-green:   #22c55e;
+  --accent-green-dim: rgba(34, 197, 94, 0.15);
+  --accent-green-glow: rgba(34, 197, 94, 0.4);
+
+  --text-primary:   #f0f0f0;
+  --text-secondary: #9a9a9a;
+  --text-dim:       #555;
+
+  --border-dim:     rgba(255, 255, 255, 0.06);
+  --border-mid:     rgba(255, 255, 255, 0.12);
+  --border-bright:  rgba(255, 255, 255, 0.2);
+
+  --navbar-height:  68px;
+
+  /* Typography */
+  --font-mono:      'Share Tech Mono', 'Courier New', monospace;
+  --font-display:   'Orbitron', 'Share Tech Mono', monospace;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-mid:    0.3s ease;
+  --transition-slow:   0.6s ease;
+
+  /* Shadows */
+  --shadow-card:    0 4px 24px rgba(0,0,0,0.5);
+  --shadow-glow:    0 0 24px var(--accent-green-glow);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Smooth scroll for anchor link navigation */
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+}
+
+/* ── Scroll Container ───────────────────────────────────── */
+/* Natural free scroll on the page — no mandatory snapping.
+   The IntersectionObserver in App.jsx handles active-link
+   sync as the user scrolls at their own pace.            */
+#scroll-container {
+  /* wrapper only; actual scroll happens on html/body */
+}
+
+/* Sections fill at least the full viewport but grow freely
+   with content — users can scroll inside them normally.   */
+.snap-section {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p {
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+/* ── Utility ────────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* Scan-line overlay — applied to sections for depth */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Green corner accent */
+.corner-accent {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-top: 1px solid var(--accent-green);
+  border-left: 1px solid var(--accent-green);
+  opacity: 0.25;
+}
+
+/* ── Mobile tweaks ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .snap-section {
+    min-height: 100svh; /* safe viewport height on mobile */
+  }
+}

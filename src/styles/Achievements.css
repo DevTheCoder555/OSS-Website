@@ -1,0 +1,188 @@
+/* ============================================================
+   ACHIEVEMENTS SECTION
+   ============================================================ */
+
+.achievements {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Radial ambient glow */
+.achievements::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(34,197,94,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.achievements__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(80px, 10vh, 120px) clamp(24px, 6vw, 80px);
+}
+
+.achievements__header {
+  text-align: center;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+.achievements__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.impact-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-mid), box-shadow var(--transition-mid), border-color var(--transition-mid);
+  border: 1px solid var(--border-dim);
+}
+
+.impact-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: transparent;
+  transition: background var(--transition-mid), box-shadow var(--transition-mid);
+  border-radius: 2px 0 0 2px;
+}
+
+.impact-card:hover {
+  transform: translateX(6px);
+  box-shadow: -6px 0 0 var(--accent-green), var(--shadow-card);
+  border-color: var(--border-mid);
+}
+
+.impact-card:hover::before {
+  background: var(--accent-green);
+  box-shadow: 0 0 12px var(--accent-green-glow);
+}
+
+/* Highlighted first card */
+.impact-card.gradient-border {
+  border-color: rgba(34, 197, 94, 0.25);
+  background: linear-gradient(135deg, rgba(34,197,94,0.06) 0%, var(--bg-card) 60%);
+}
+
+/* ── Card Icon ──────────────────────────────────────────── */
+.card-icon {
+  flex-shrink: 0;
+  width: clamp(40px, 6vw, 52px);
+  height: clamp(40px, 6vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  border-radius: 12px;
+  color: var(--accent-green);
+  transition: background var(--transition-mid), border-color var(--transition-mid);
+}
+
+.card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.impact-card:hover .card-icon {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+/* ── Card Middle ────────────────────────────────────────── */
+.card-middle {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Progress bar */
+.progress-bar {
+  margin-top: 10px;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 280px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 82%;
+  background: linear-gradient(90deg, var(--accent-green), #16a34a);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--accent-green-glow);
+  animation: progressGrow 1.8s ease-out forwards;
+  transform-origin: left;
+}
+
+@keyframes progressGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Card Right Number ──────────────────────────────────── */
+.card-number {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .impact-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .impact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 -4px 0 var(--accent-green), var(--shadow-card);
+  }
+
+  .card-number {
+    display: none;
+  }
+}
